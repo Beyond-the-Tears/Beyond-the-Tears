@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-keep>Beyond the Tears</title>
+<meta data-keep name="claude:search" content="Website for Beyond the Tears, a Christian faith-based ministry offering free online devotionals for people struggling with self-image and depression. Each devotional has its own page with a verse, a reflection and a prayer, and visitors can browse by topic such as self-image or depression. The site owner can add, edit and delete devotionals. Also shows videos coming soon and a contact email. Warm and friendly look, like a church ministry or devotional site.">
+<meta data-keep name="claude:viewport-fit-sides" content="cover">
+<link data-keep rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700&display=swap">
+<style data-keep>
+/* Layout: single warm column of bands. Garden palette: sage greens, sand, and a touch of gold. Devotional cards open their own pages. */
+:root {
+  --bg: #f8f3e8; --surface: #ffffff; --band: #ece6d3; --ink: #2f3a2f; --muted: #4f5d4f;
+  --accent: #4f6f57; --accent-ink: #ffffff; --sage: #7a5b1c; --gold: #d4a24c; --line: #e3dcc8; --danger: #a3341f;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #181d17; --surface: #232a21; --band: #1f261d; --ink: #eef0e4; --muted: #b9c4b3;
+    --accent: #9bbd9f; --accent-ink: #14201a; --sage: #d9b56a; --gold: #d9b56a; --line: #3a4636; --danger: #f08a72; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #181d17; --surface: #232a21; --band: #1f261d; --ink: #eef0e4; --muted: #b9c4b3;
+  --accent: #9bbd9f; --accent-ink: #14201a; --sage: #d9b56a; --gold: #d9b56a; --line: #3a4636; --danger: #f08a72; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.65; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: 64px; }
+.band.alt { background: var(--band); }
+.eyebrow { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--sage); margin-bottom: 10px; }
+h2 { font-size: clamp(1.7rem, 4.5vw, 2.2rem); margin-bottom: 16px; }
+.lead { max-width: 62ch; color: var(--muted); }
+
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 18px; }
+.brand { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; text-decoration: none; color: var(--ink); }
+nav { display: flex; gap: 6px 20px; flex-wrap: wrap; }
+nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+nav a:hover { color: var(--accent); }
+
+.hero { background: linear-gradient(180deg, #dde7d6 0%, #e9eddb 55%, var(--bg) 100%); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero { background: linear-gradient(180deg, #2a3626 0%, #202a1e 60%, var(--bg) 100%); } }
+:root[data-theme="dark"] .hero { background: linear-gradient(180deg, #2a3626 0%, #202a1e 60%, var(--bg) 100%); }
+.hero .inner { padding-block: 40px 72px; max-width: 700px; }
+.hero h1 { font-size: clamp(2.3rem, 8vw, 3.6rem); margin-bottom: 18px; }
+.hero p.big { font-size: 1.2rem; max-width: 52ch; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-block; padding: 13px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; font-family: inherit; font-size: 1rem; border: 2px solid var(--accent); cursor: pointer; line-height: 1.3; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+.btn.small { padding: 8px 16px; font-size: 0.9rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; margin-top: 28px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.card .ref { font-size: 0.85rem; font-weight: 700; color: var(--sage); letter-spacing: 0.04em; }
+.card h3 { font-size: 1.3rem; margin: 6px 0 10px; }
+.card .teaser { color: var(--muted); flex: 1; }
+.card .more { margin-top: 16px; font-weight: 700; text-decoration: none; }
+.card .more:hover { text-decoration: underline; }
+.ownerbar { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ownerbar small { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.chip { display: inline-block; padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+.chip:hover { border-color: var(--accent); }
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.findlabel { margin-top: 22px; font-weight: 700; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 8px; }
+.tags a { font-size: 0.85rem; font-weight: 700; padding: 3px 12px; border-radius: 999px; background: var(--band); color: var(--sage); text-decoration: none; }
+.field .lbl { font-weight: 700; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.field .check { font-weight: 400; display: inline-flex; align-items: center; gap: 6px; }
+.field input[type=checkbox] { width: auto; padding: 0; }
+
+.article { max-width: 680px; padding-block: 24px 64px; }
+.page { padding-block: 24px 64px; }
+.page h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 6px 0 12px; }
+.back { display: inline-block; margin-bottom: 24px; font-weight: 700; text-decoration: none; }
+.article .ref { font-size: 0.9rem; font-weight: 700; color: var(--sage); letter-spacing: 0.04em; }
+.article h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 6px 0 24px; }
+.article .copy { display: grid; gap: 16px; margin-top: 24px; font-size: 1.1rem; }
+.verse { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; border-left: 3px solid var(--gold); padding-left: 16px; }
+.prayer { background: var(--band); border-radius: 14px; padding: 18px 20px; }
+.prayer strong { display: block; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-bottom: 4px; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+.pager a { font-weight: 700; text-decoration: none; }
+.helpnote { margin-top: 28px; color: var(--muted); font-size: 0.95rem; }
+
+form.edit { display: grid; gap: 18px; max-width: 680px; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 700; }
+.field .hint { color: var(--muted); font-size: 0.9rem; }
+.field input, .field textarea { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; }
+.field textarea { resize: vertical; }
+.flash { margin: 16px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--band); font-weight: 700; }
+.error { color: var(--danger); font-weight: 700; min-height: 1.5em; }
+
+.soon { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; margin-top: 28px; }
+.ph { border: 2px dashed var(--line); border-radius: 18px; padding: 28px 20px; text-align: center; color: var(--muted); background: var(--surface); }
+.ph strong { display: block; font-family: var(--font-display); color: var(--ink); font-size: 1.1rem; margin-bottom: 4px; }
+.pill { display: inline-block; margin-top: 12px; padding: 4px 12px; border-radius: 999px; background: var(--band); color: var(--sage); font-size: 0.8rem; font-weight: 700; }
+.support { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; max-width: 720px; }
+.support p + p { margin-top: 10px; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.addr { font-weight: 700; font-size: 1.1rem; user-select: all; word-break: break-all; }
+#copied { color: var(--sage); font-weight: 700; min-height: 1.5em; margin-top: 8px; }
+footer { padding-block: 32px; color: var(--muted); font-size: 0.9rem; text-align: center; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="application/json" id="data">{"categories":[{"id":"self-image","name":"Self-image"},{"id":"depression","name":"Depression and heavy days"},{"id":"grief","name":"Grief and loss"},{"id":"anxiety","name":"Anxiety and worry"},{"id":"hope","name":"Hope and healing"}],"devotionals":[{"id":"you-are-fully-seen","ref":"Psalms 139:14","title":"You are fully seen","teaser":"When the mirror and the voice in your head say you fall short.","verse":"\"I will praise you because I have been fearfully and wonderfully made. Your works are wondrous, and I know this very well.\"","body":["Many of us carry a running list of everything we think is wrong with us. It can get so loud that we forget someone else is looking at us too. God made you on purpose, with care, and he is not disappointed that you are not someone else.","Today, when a harsh thought about yourself shows up, try answering it with this verse. You do not have to feel it yet. Say it anyway and let the feeling catch up in its own time."],"prayer":"Lord, help me hear what you say about me over what I say about myself. Teach me to see the person you made. Amen.","cats":["self-image"]},{"id":"held-in-the-heavy-days","ref":"Psalms 34:18","title":"Held in the heavy days","teaser":"For the days when getting out of bed feels like too much.","verse":"\"The LORD is near to the brokenhearted; he saves those crushed in spirit.\"","body":["This verse does not say the brokenhearted should hurry up and feel better. It says God is near. On the days when prayer is only one tired sentence, that sentence is enough. In Romans 8:26, it tells us that even when we don't know what to pray, the Spirit intercedes for us.","Do one small kind thing for yourself today: a glass of water, a short walk, a text to someone safe. Small steps count, and you do not take them alone."],"prayer":"God, I am worn out. Stay close to me today and give me just enough strength for the next small step. Amen.","cats":["depression"]},{"id":"tears-are-not-the-end","ref":"Psalms 30:5","title":"Tears are not the end","teaser":"Hope for the long night, and the morning that follows it.","verse":"\"For his anger lasts only a moment, but his favor, a lifetime. Weeping may stay overnight, but there is joy in the morning.\"","body":["The psalmist does not pretend the night is short or easy. He is honest that weeping is real. He also says the night does not get the last word.","If you are in a long night right now, you do not need to rush toward morning. Tell God exactly how it feels. Trust that the light is coming, and that he is with you until it does. It isn't always easy to trust God in the middle of the night, but know that He has never failed in His promises."],"prayer":"Father, I bring you my tears. Hold me through the night, and bring me to the morning you have promised. Amen.","cats":["depression","hope"]}]}</script>
+
+<script id="code">
+(function () {
+  var state = JSON.parse(document.getElementById('data').textContent);
+  state.categories = state.categories || [];
+  var root = document.getElementById('root');
+  var canEdit = false, artifactApi = null, shown = '', flash = '', confirmDel = false;
+  var RESET = ':root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}';
+
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'class') e.className = attrs[k];
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function find(id) { return state.devotionals.filter(function (d) { return d.id === id; })[0] || null; }
+  function headerHtml() {
+    return '<header class="top"><a class="brand" href="#top">Beyond the Tears</a><nav aria-label="Main"><a href="#devotionals">Devotionals</a><a href="#videos">Videos</a><a href="#support">Support</a><a href="#contact">Contact</a></nav></header>';
+  }
+  function plainTop() { var w = el('div', { class: 'wrap' }); w.innerHTML = headerHtml(); return w; }
+  function flashEl() { var f = el('div', { id: 'flash', class: 'flash', role: 'status', text: flash }); if (!flash) f.hidden = true; return f; }
+  function setFlash(t) { flash = t; var f = document.getElementById('flash'); if (f) { f.textContent = t; f.hidden = !t; } }
+  function footer() { var f = el('footer'); f.innerHTML = '<div class="wrap">Beyond the Tears &middot; Free devotionals, offered with love.</div>'; return f; }
+
+  /* ---------- Home ---------- */
+  function showHome() {
+    root.innerHTML = '';
+    var hero = el('div', { class: 'hero' });
+    hero.innerHTML = '<div class="wrap">' + headerHtml() + '<div class="inner" id="top"><h1>You are not alone in this.</h1><p class="big">Free devotionals for anyone who is hurting, tired, or struggling to see themselves the way God sees them. Come as you are. Take what helps.</p><div class="btns"><a class="btn primary" href="#devotionals">Read a devotional</a><a class="btn ghost" href="#contact">Get in touch</a></div></div></div>';
+    root.appendChild(hero);
+
+    var about = el('section', { class: 'band', id: 'about' });
+    about.innerHTML = '<div class="wrap"><div class="eyebrow">About us</div><h2>A quiet place to rest and be encouraged</h2><p class="lead">Beyond the Tears is a Christian faith-based ministry. We share free devotionals for people who are wrestling with self-image, sadness, and depression. Every devotional is short enough to read in a few minutes, with a verse, a reflection, and a prayer. There is no cost and no sign-up.</p></div>';
+    root.appendChild(about);
+
+    var sec = el('section', { class: 'band alt', id: 'latest' });
+    var wrap = el('div', { class: 'wrap' });
+    wrap.innerHTML = '<div class="eyebrow">Free devotionals</div><h2>Read, breathe, pray</h2><p class="lead">Start anywhere. Open a devotional to read it on its own page.</p>';
+    wrap.appendChild(flashEl());
+    wrap.appendChild(ownerBar());
+    wrap.appendChild(el('p', { class: 'findlabel', text: 'Find a devotional by what you are facing' }));
+    wrap.appendChild(chipsEl(null));
+    wrap.appendChild(cardsEl(state.devotionals.slice(0, 3)));
+    wrap.appendChild(el('div', { class: 'btns' }, [el('a', { class: 'btn ghost', href: '#devotionals', text: 'See all devotionals' })]));
+    sec.appendChild(wrap);
+    root.appendChild(sec);
+
+    var rest = el('div');
+    rest.innerHTML =
+      '<section class="band" id="videos-preview"><div class="wrap"><div class="eyebrow">Coming later</div><h2>Faith-based videos</h2><p class="lead">We hope to add short devotional and encouragement videos. They are not ready yet.</p><div class="btns"><a class="btn ghost" href="#videos">Go to the videos page</a></div></div></section>' +
+      '<section class="band alt" id="support"><div class="wrap"><div class="eyebrow">If you need more help</div><h2>Faith and care go together</h2><div class="support"><p>These devotionals are encouragement. They are not a replacement for counseling, medical care, or emergency help. Talking to a doctor, a counselor, or a trusted pastor is a good and brave step.</p><p><strong>If you are in the United States and are thinking about hurting yourself, call or text 988</strong> (Suicide &amp; Crisis Lifeline) any time, day or night. If you are in immediate danger, call 911.</p></div></div></section>' +
+      '<section class="band" id="contact"><div class="wrap"><div class="eyebrow">Contact</div><h2>We would love to hear from you</h2><p class="lead">Questions, prayer requests, or a word of encouragement? Send us an email.</p><div class="mail"><span class="addr" id="addr">beyondthetears1217@gmail.com</span><button class="btn primary" type="button" id="copy">Copy email</button><a class="btn ghost" href="mailto:beyondthetears1217@gmail.com">Open in mail app</a></div><div id="copied" role="status" aria-live="polite"></div></div></section>';
+    root.appendChild(rest);
+    root.appendChild(footer());
+
+    document.getElementById('copy').addEventListener('click', function () {
+      var out = document.getElementById('copied'), addr = document.getElementById('addr');
+      function fallback() {
+        try { var r = document.createRange(); r.selectNodeContents(addr); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); out.textContent = 'Email selected. Copy it with your device.'; }
+        catch (e) { out.textContent = addr.textContent; }
+      }
+      try { navigator.clipboard.writeText(addr.textContent).then(function () { out.textContent = 'Copied!'; }, fallback); } catch (e) { fallback(); }
+    });
+  }
+
+  /* ---------- Shared pieces, devotionals list page, videos page ---------- */
+  function ownerBar() {
+    if (!canEdit) return el('span');
+    return el('div', { class: 'ownerbar' }, [
+      el('a', { class: 'btn primary small', href: '#add-devotional', text: 'Add a devotional' }),
+      el('small', { text: 'Only you see this button.' })
+    ]);
+  }
+  function cardsEl(list) {
+    var cards = el('div', { class: 'cards' });
+    list.forEach(function (d) {
+      cards.appendChild(el('article', { class: 'card' }, [
+        el('div', { class: 'ref', text: d.ref || '' }),
+        el('h3', { text: d.title }),
+        el('p', { class: 'teaser', text: d.teaser || '' }),
+        el('a', { class: 'more', href: '#devotional-' + d.id, text: 'Read this devotional \u2192' })
+      ]));
+    });
+    if (!list.length) cards.appendChild(el('p', { class: 'lead', text: 'New devotionals are on the way.' }));
+    return cards;
+  }
+  function inCat(id) { return state.devotionals.filter(function (d) { return (d.cats || []).indexOf(id) !== -1; }); }
+  function chipsEl(activeId) {
+    var row = el('div', { class: 'chips', role: 'group', 'aria-label': 'Browse by topic' });
+    row.appendChild(el('a', { class: 'chip' + (!activeId ? ' on' : ''), href: '#devotionals', text: 'All (' + state.devotionals.length + ')' }));
+    state.categories.forEach(function (c) {
+      var n = inCat(c.id).length;
+      if (!n && !canEdit && c.id !== activeId) return;
+      row.appendChild(el('a', { class: 'chip' + (c.id === activeId ? ' on' : ''), href: '#category-' + c.id, text: c.name + ' (' + n + ')' }));
+    });
+    return row;
+  }
+  function tagsEl(d) {
+    var mine = state.categories.filter(function (c) { return (d.cats || []).indexOf(c.id) !== -1; });
+    if (!mine.length) return null;
+    return el('div', { class: 'tags' }, mine.map(function (c) { return el('a', { href: '#category-' + c.id, text: c.name }); }));
+  }
+  function topicsField(d) {
+    var boxes = state.categories.map(function (c) {
+      var cb = el('input', { type: 'checkbox', id: 'c-' + c.id, value: c.id });
+      cb.checked = (d.cats || []).indexOf(c.id) !== -1;
+      return el('label', { class: 'check', 'for': 'c-' + c.id }, [cb, c.name]);
+    });
+    return el('div', { class: 'field' }, [
+      el('div', { class: 'lbl', text: 'Topics' }),
+      el('div', { class: 'checks' }, boxes),
+      el('div', { class: 'hint', text: 'Choose every topic that fits, so people can find this devotional.' })
+    ]);
+  }
+  function uniqueCatId(name) {
+    var base = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'topic';
+    var id = base, n = 2;
+    while (state.categories.some(function (c) { return c.id === id; })) { id = base + '-' + n++; }
+    return id;
+  }
+  function showList(catId) {
+    var cat = catId ? state.categories.filter(function (c) { return c.id === catId; })[0] : null;
+    var list = cat ? inCat(cat.id) : state.devotionals;
+    root.innerHTML = '';
+    root.appendChild(plainTop());
+    var w = el('div', { class: 'wrap page' });
+    w.appendChild(el('a', { class: 'back', href: '#top', text: '\u2190 Home' }));
+    w.appendChild(el('div', { class: 'eyebrow', text: 'Free devotionals' }));
+    w.appendChild(el('h1', { text: cat ? cat.name : 'All devotionals' }));
+    w.appendChild(el('p', { class: 'lead', text: cat ? 'Devotionals for this season. Choose another topic to keep browsing.' : 'Choose a topic to find devotionals for what you are facing, or start anywhere.' }));
+    w.appendChild(chipsEl(cat ? cat.id : null));
+    w.appendChild(flashEl());
+    w.appendChild(ownerBar());
+    w.appendChild(cardsEl(list));
+    root.appendChild(w);
+    root.appendChild(footer());
+  }
+  function showVideos() {
+    root.innerHTML = '';
+    root.appendChild(plainTop());
+    var w = el('div', { class: 'wrap page' });
+    w.appendChild(el('a', { class: 'back', href: '#top', text: '\u2190 Home' }));
+    w.appendChild(el('div', { class: 'eyebrow', text: 'Coming later' }));
+    w.appendChild(el('h1', { text: 'Faith-based videos' }));
+    w.appendChild(el('p', { class: 'lead', text: 'We hope to add short devotional and encouragement videos. They are not ready yet. Email us if you would like to hear when they arrive.' }));
+    var soon = el('div', { class: 'soon' });
+    soon.innerHTML =
+      '<div class="ph"><strong>Morning encouragement</strong>Short videos to start the day gently.<br><span class="pill">Coming soon</span></div>' +
+      '<div class="ph"><strong>Devotional readings</strong>Our written devotionals, read aloud.<br><span class="pill">Coming soon</span></div>' +
+      '<div class="ph"><strong>Stories of hope</strong>Faith and healing, in real voices.<br><span class="pill">Coming soon</span></div>';
+    w.appendChild(soon);
+    w.appendChild(el('p', { class: 'helpnote' }, ['Questions? Write to ', el('strong', { text: 'beyondthetears1217@gmail.com' }), '.']));
+    root.appendChild(w);
+    root.appendChild(footer());
+  }
+
+  /* ---------- Single devotional ---------- */
+  function showDev(d) {
+    root.innerHTML = '';
+    root.appendChild(plainTop());
+    var w = el('div', { class: 'wrap article' });
+    w.appendChild(el('a', { class: 'back', href: '#devotionals', text: '\u2190 All devotionals' }));
+    w.appendChild(flashEl());
+    w.appendChild(el('div', { class: 'ref', text: d.ref || '' }));
+    w.appendChild(el('h1', { text: d.title }));
+    var tg = tagsEl(d);
+    if (tg) w.appendChild(tg);
+    var copy = el('div', { class: 'copy' });
+    if (d.verse) copy.appendChild(el('p', { class: 'verse', text: d.verse }));
+    (d.body || []).forEach(function (p) { copy.appendChild(el('p', { text: p })); });
+    if (d.prayer) copy.appendChild(el('div', { class: 'prayer' }, [el('strong', { text: 'Prayer' }), el('p', { text: d.prayer })]));
+    w.appendChild(copy);
+
+    var i = state.devotionals.indexOf(d), pager = el('div', { class: 'pager' });
+    var prev = state.devotionals[i - 1], next = state.devotionals[i + 1];
+    pager.appendChild(prev ? el('a', { href: '#devotional-' + prev.id, text: '\u2190 ' + prev.title }) : el('span'));
+    pager.appendChild(next ? el('a', { href: '#devotional-' + next.id, text: next.title + ' \u2192' }) : el('span'));
+    w.appendChild(pager);
+    w.appendChild(el('p', { class: 'helpnote' }, ['These devotionals are encouragement, not a replacement for professional care. If you need more help, see our ', el('a', { href: '#support', text: 'support information' }), '.']));
+
+    if (canEdit) {
+      var bar = el('div', { class: 'ownerbar' });
+      if (!confirmDel) {
+        bar.appendChild(el('a', { class: 'btn ghost small', href: '#edit-' + d.id, text: 'Edit this devotional' }));
+        bar.appendChild(el('button', { class: 'btn danger small', type: 'button', text: 'Delete', onclick: function () { confirmDel = true; showDev(d); } }));
+      } else {
+        bar.appendChild(el('span', { text: 'Delete this devotional for good?' }));
+        bar.appendChild(el('button', { class: 'btn danger small', type: 'button', text: 'Yes, delete it', onclick: function () {
+          commit({ categories: state.categories, devotionals: state.devotionals.filter(function (x) { return x.id !== d.id; }) }, 'devotionals');
+        } }));
+        bar.appendChild(el('button', { class: 'btn ghost small', type: 'button', text: 'Cancel', onclick: function () { confirmDel = false; showDev(d); } }));
+      }
+      w.appendChild(bar);
+    }
+    root.appendChild(w);
+    root.appendChild(footer());
+  }
+
+  /* ---------- Add / edit form ---------- */
+  function field(id, label, value, rows, hint) {
+    var input = rows ? el('textarea', { id: id, rows: String(rows) }) : el('input', { id: id, type: 'text' });
+    input.value = value || '';
+    var kids = [el('label', { for: id, text: label }), input];
+    if (hint) kids.push(el('div', { class: 'hint', text: hint }));
+    return el('div', { class: 'field' }, kids);
+  }
+  function val(id) { return document.getElementById(id).value; }
+  function uniqueId(title) {
+    var base = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'devotional';
+    var id = base, n = 2;
+    while (find(id) || id === 'new' || id === 'devotional') { id = base + '-' + n++; }
+    return id;
+  }
+  function showForm(d) {
+    var isNew = !d;
+    d = d || { ref: '', title: '', teaser: '', verse: '', body: [], prayer: '' };
+    root.innerHTML = '';
+    root.appendChild(plainTop());
+    var w = el('div', { class: 'wrap article' });
+    w.appendChild(el('a', { class: 'back', href: isNew ? '#devotionals' : '#devotional-' + d.id, text: '\u2190 Cancel' }));
+    w.appendChild(el('h1', { text: isNew ? 'Add a devotional' : 'Edit devotional' }));
+    var err = el('div', { class: 'error', role: 'alert' });
+    var form = el('form', { class: 'edit' }, [
+      field('f-title', 'Title', d.title),
+      field('f-ref', 'Scripture reference', d.ref, 0, 'For example: Psalm 23:4'),
+      field('f-verse', 'Verse', d.verse, 3, 'Type the verse as you want it shown.'),
+      field('f-teaser', 'Short teaser', d.teaser, 2, 'One line shown on the home page card. If you leave this empty, the start of your devotional is used.'),
+      field('f-body', 'Devotional text', (d.body || []).join('\n\n'), 10, 'Leave a blank line between paragraphs.'),
+      field('f-prayer', 'Prayer', d.prayer, 4),
+      topicsField(d),
+      field('f-newcat', 'Add a new topic (optional)', '', 0, 'If none of the topics above fits, type a new one here. It will be added to the topic menu.'),
+      err,
+      el('div', { class: 'btns' }, [el('button', { class: 'btn primary', type: 'submit', text: isNew ? 'Add devotional' : 'Save changes' })])
+    ]);
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var title = val('f-title').trim(), bodyText = val('f-body').trim();
+      if (!title || !bodyText) { err.textContent = 'Please add a title and the devotional text.'; return; }
+      var body = bodyText.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      var teaser = val('f-teaser').trim() || (body[0].length > 110 ? body[0].slice(0, 107).trim() + '...' : body[0]);
+      var item = { id: isNew ? uniqueId(title) : d.id, ref: val('f-ref').trim(), title: title, teaser: teaser, verse: val('f-verse').trim(), body: body, prayer: val('f-prayer').trim() };
+      var cats = state.categories.filter(function (c) { var cb = document.getElementById('c-' + c.id); return cb && cb.checked; }).map(function (c) { return c.id; });
+      var categories = state.categories.slice(), newName = val('f-newcat').trim();
+      if (newName) {
+        var found = categories.filter(function (c) { return c.name.toLowerCase() === newName.toLowerCase(); })[0];
+        if (!found) { found = { id: uniqueCatId(newName), name: newName }; categories.push(found); }
+        if (cats.indexOf(found.id) === -1) cats.push(found.id);
+      }
+      item.cats = cats;
+      var list = isNew ? [item].concat(state.devotionals) : state.devotionals.map(function (x) { return x.id === d.id ? item : x; });
+      commit({ categories: categories, devotionals: list }, 'devotional-' + item.id);
+    });
+    w.appendChild(form);
+    root.appendChild(w);
+    root.appendChild(footer());
+  }
+
+  /* ---------- Saving: the page republishes itself with the new list ---------- */
+  function buildDoc(s) {
+    var keep = [].map.call(document.querySelectorAll('[data-keep]'), function (n) { return n.outerHTML; }).join('\n');
+    var code = document.getElementById('code').textContent;
+    var json = JSON.stringify(s).replace(/</g, '\\u003c');
+    return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + RESET + '</style></head><body>' +
+      keep + '\n<div id="root"></div>\n<script type="application/json" id="data">' + json + '<\/script>\n<script id="code">' + code + '<\/script>\n</body></html>';
+  }
+  function commit(ns, hash) {
+    if (!artifactApi) { setFlash('Saving is not ready yet. Please try again in a moment.'); return; }
+    flash = 'Saving\u2026'; confirmDel = false;
+    location.hash = hash;
+    shown = ''; route();
+    artifactApi.publish(buildDoc(ns)).catch(function (e) {
+      setFlash(e && e.code === 'conflict'
+        ? 'Someone else saved a change first, so the page reloaded with their version. Please make your change again.'
+        : 'Your change could not be saved. Please try again.' + (e && e.message ? ' (' + e.message + ')' : ''));
+    });
+  }
+
+  /* ---------- Routing on the URL hash ---------- */
+  function route() {
+    var h = location.hash.slice(1), key = 'home', d = null;
+    if (h === 'devotionals') key = 'list';
+    else if (h === 'videos') key = 'videos';
+    else if (h.indexOf('category-') === 0 && state.categories.some(function (c) { return c.id === h.slice(9); })) key = 'list:' + h.slice(9);
+    else if (h.indexOf('devotional-') === 0) { d = find(h.slice(11)); if (d) key = 'dev:' + d.id; }
+    else if (h === 'add-devotional' && canEdit) key = 'add';
+    else if (h.indexOf('edit-') === 0 && canEdit) { d = find(h.slice(5)); if (d) key = 'edit:' + d.id; }
+    if (key !== shown) {
+      if (key.indexOf('dev:') !== 0) confirmDel = false;
+      shown = key;
+      if (key === 'home') showHome();
+      else if (key === 'list') showList();
+      else if (key.indexOf('list:') === 0) showList(key.slice(5));
+      else if (key === 'videos') showVideos();
+      else if (key === 'add') showForm(null);
+      else if (key.indexOf('edit:') === 0) showForm(d);
+      else showDev(d);
+      if (key !== 'home') { window.scrollTo(0, 0); return; }
+    }
+    if (key === 'home') {
+      var t = h && document.getElementById(h);
+      if (t) t.scrollIntoView(); else if (!h) window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* ---------- Who is viewing, and can they save ---------- */
+  if (window.claude && window.claude.use) {
+    window.claude.use('user').then(function (u) { return u ? u.canEdit() : false; })
+      .then(function (v) { if (v && !canEdit) { canEdit = true; shown = ''; route(); } })
+      .catch(function () {});
+    window.claude.use('artifact').then(function (a) { artifactApi = a; }).catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
